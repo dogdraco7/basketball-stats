@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats Basketball - Suivi des Statistiques</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏀 Stats Basketball</h1>
+            <p>Suivez vos performances et votre évolution</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tab="players">Joueurs</button>
+            <button class="nav-btn" data-tab="match">Match</button>
+            <button class="nav-btn" data-tab="stats">Statistiques</button>
+        </nav>
+
+        <main>
+            <!-- Section Joueurs -->
+            <section id="players-tab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Gestion des Joueurs</h2>
+                    <button id="add-player-btn" class="btn btn-primary">+ Ajouter un joueur</button>
+                </div>
+                
+                <div id="players-list" class="players-grid">
+                    <!-- Les joueurs seront ajoutés dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Section Match -->
+            <section id="match-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Nouveau Match</h2>
+                    <button id="save-match-btn" class="btn btn-primary">Sauvegarder le match</button>
+                </div>
+                
+                <div class="match-info">
+                    <input type="date" id="match-date" class="form-input" required>
+                    <input type="text" id="match-opponent" class="form-input" placeholder="Adversaire (optionnel)">
+                </div>
+
+                <div id="match-stats" class="match-stats-grid">
+                    <!-- Les statistiques du match seront ajoutées dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Section Statistiques -->
+            <section id="stats-tab" class="tab-content">
+                <div class="section-header">
+                    <h2>Statistiques Globales</h2>
+                    <select id="player-select" class="form-input">
+                        <option value="">Sélectionner un joueur</option>
+                    </select>
+                </div>
+
+                <div id="stats-display" class="stats-container">
+                    <!-- Les statistiques seront affichées dynamiquement -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal pour ajouter un joueur -->
+        <div id="player-modal" class="modal">
+            <div class="modal-content">
+                <h3>Ajouter un joueur</h3>
+                <form id="player-form">
+                    <input type="text" id="player-name" placeholder="Nom du joueur" required>
+                    <input type="number" id="player-number" placeholder="Numéro de maillot" min="0" max="99">
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn btn-primary">Ajouter</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-player">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
